@@ -54,9 +54,18 @@ HOUR_WORD = [
 
 def describe_quarter_hour(t):
     """Describes the time as being at the hour or quarter past."""
-    if t.minute <= 15:
+    if t.minute < 15:
+        if t.hour in (0, 12, 24):
+            return HOUR_WORD[t.hour]
         return f"{HOUR_WORD[t.hour]} o'clock"
-    return f"quarter past {HOUR_WORD[t.hour]}"
+    elif t.minute < 30:
+        return f"quarter past {HOUR_WORD[t.hour]}"
+    elif t.minute < 45:
+        return f"half past {HOUR_WORD[t.hour]}"
+    elif t.minute < 60:
+        return f"quarter to {HOUR_WORD[t.hour + 1 % len(HOUR_WORD)]}"
+
+    return f"{HOUR_WORD[t.hour]} o'clock"
 
 
 def describe_half_hour(t: datetime):
