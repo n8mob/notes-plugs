@@ -1,8 +1,9 @@
 import sys
-from datetime import datetime
+from datetime import datetime, time
 
 import git
 
+NAMED_HOURS = (0, 12, 24)
 
 DAYS_OF_WEEK = [
   "Monday",
@@ -52,10 +53,10 @@ HOUR_WORD = [
 ]
 
 
-def describe_quarter_hour(t):
+def describe_quarter_hour(t: datetime | time):
     """Describes the time as being at the hour or quarter past."""
     if t.minute < 15:
-        if t.hour in (0, 12, 24):
+        if t.hour in NAMED_HOURS:
             return HOUR_WORD[t.hour]
         return f"{HOUR_WORD[t.hour]} o'clock"
     elif t.minute < 30:
@@ -68,26 +69,30 @@ def describe_quarter_hour(t):
     return f"{HOUR_WORD[t.hour]} o'clock"
 
 
-def describe_half_hour(t: datetime):
+def describe_half_hour(t: datetime | time):
     """Describes the time as being on the hour or half past."""
     if t.minute >= 30:
         return f'half past {HOUR_WORD[t.hour]}'
+    elif t.hour in NAMED_HOURS:
+        return HOUR_WORD[t.hour]
     return f"{HOUR_WORD[t.hour]} o'clock"
 
 
-def describe_hour(t: datetime):
+def describe_hour(t: datetime | time):
     """Returns the name of the current hour."""
-    return HOUR_WORD[t.hour]
+    if t.hour in NAMED_HOURS:
+        return HOUR_WORD[t.hour]
+    return f"{HOUR_WORD[t.hour]} o'clock"
 
 
-def describe_quarter_day(t: datetime):
+def describe_quarter_day(t: datetime | time):
     """Describes the time as morning or afternoon."""
     if 5 < t.hour < 13:
         return "morning"
     return "afternoon"
 
 
-def describe_day_night(t: datetime):
+def describe_day_night(t: datetime | time):
     """Describes the time as daytime or nighttime."""
     if 6 < t.hour < 18:
         return "daytime"
