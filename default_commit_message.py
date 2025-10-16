@@ -86,10 +86,15 @@ def describe_hour(t: datetime | time):
 
 
 def describe_quarter_day(t: datetime | time):
-    """Describes the time as morning or afternoon."""
-    if 5 < t.hour < 13:
+    """Describes the time as morning, afternoon, evening, or night."""
+    if 3 <= t.hour <= 11:
         return "morning"
-    return "afternoon"
+    elif 12 <= t.hour <= 16:
+        return "afternoon"
+    elif 17 <= t.hour <= 21:
+        return "evening"
+    else:  # 22-24 and 0-2
+        return "night"
 
 
 def describe_day_night(t: datetime | time):
