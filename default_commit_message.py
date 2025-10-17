@@ -149,7 +149,7 @@ def main(note='notes'):
     repo.git.add(A=True)
     now = datetime.now()
 
-    commit_message = f"{now.strftime('%Y%m%d-%H%M%S')} - {note}"
+    commit_message = f"{note} - {describe_day_of_week(now)} {describe_day_segment(now)}"
     if repo.is_dirty(index=True, working_tree=True, untracked_files=True):
         repo.index.commit(commit_message)
         print(f'committed: {commit_message}')
