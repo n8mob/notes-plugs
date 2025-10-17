@@ -42,7 +42,7 @@ def create_test_cases(expected_mappings):
 FEB_2 = datetime(2022, 2, 2, 22, 22, 22)
 from unittest import TestCase
 
-from default_commit_message import describe_day_of_week, describe_quarter_day, describe_quarter_hour, describe_half_hour, describe_hour
+from default_commit_message import describe_day_of_week, describe_day_segment, describe_quarter_hour, describe_half_hour, describe_hour
 
 
 class TestTimeDescriptions(TestCase):
@@ -145,37 +145,37 @@ class TestHourResolution(TestCase):
                 self.assertEqual(expected_description, actual)
 
 
-class TestQuarterDayResolution(TestCase):
+class TestDaySegmentResolution(TestCase):
     def setUp(self):
-        expected_quarter_day = {
-            TIME_LOOKUP["ZERO_HUNDRED_HOURS"]: "night",        # 0:00
-            TIME_LOOKUP["ONE_O_CLOCK"]: "night",               # 1:00
-            TIME_LOOKUP["ONE_TEN"]: "night",                   # 1:10
-            TIME_LOOKUP["TWO_O_CLOCK"]: "night",               # 2:00
-            TIME_LOOKUP["TWO_FOURTEEN"]: "night",              # 2:14
-            TIME_LOOKUP["THREE_FIFTEEN"]: "morning",           # 3:15
-            TIME_LOOKUP["FOUR_SIXTEEN"]: "morning",            # 4:16
-            TIME_LOOKUP["FIVE_TWENTY_NINE"]: "morning",        # 5:29
-            TIME_LOOKUP["SIX_THIRTY"]: "morning",              # 6:30
-            TIME_LOOKUP["SEVEN_THIRTY_ONE"]: "morning",        # 7:31
-            TIME_LOOKUP["EIGHT_FORTY_FOUR"]: "morning",        # 8:44
-            TIME_LOOKUP["NINE_FORTY_FIVE"]: "morning",         # 9:45
-            TIME_LOOKUP["TEN_FORTY_SIX"]: "morning",           # 10:46
-            TIME_LOOKUP["ELEVEN_FIFTY_SEVEN"]: "morning",      # 11:57
-            TIME_LOOKUP["TWELVE_EIGHTEEN"]: "afternoon",       # 12:18
-            TIME_LOOKUP["TWELVE_FIFTY_NINE"]: "afternoon",     # 12:59
-            TIME_LOOKUP["THIRTEEN_O_ONE"]: "afternoon",        # 13:01
-            TIME_LOOKUP["SIXTEEN_FORTY"]: "afternoon",         # 16:40
-            TIME_LOOKUP["SEVENTEEN_THIRTY_SEVEN"]: "evening",  # 17:37
-            TIME_LOOKUP["EIGHTEEN_ELEVEN"]: "evening",         # 18:11
-            TIME_LOOKUP["TWENTY_TWENTY_NINE"]: "evening",      # 20:29
-            TIME_LOOKUP["TWENTY_TWO_TWENTY"]: "night",         # 22:20
-            TIME_LOOKUP["TWENTY_THREE_FIFTY_NINE"]: "night"    # 23:59
+        expected_day_segment = {
+            TIME_LOOKUP["ZERO_HUNDRED_HOURS"]: "midnight",
+            TIME_LOOKUP["ONE_O_CLOCK"]: "wee hours",
+            TIME_LOOKUP["ONE_TEN"]: "wee hours",
+            TIME_LOOKUP["TWO_O_CLOCK"]: "wee hours",
+            TIME_LOOKUP["TWO_FOURTEEN"]: "wee hours",
+            TIME_LOOKUP["THREE_FIFTEEN"]: "wee hours",
+            TIME_LOOKUP["FOUR_SIXTEEN"]: "early morning",
+            TIME_LOOKUP["FIVE_TWENTY_NINE"]: "early morning",
+            TIME_LOOKUP["SIX_THIRTY"]: "early morning",
+            TIME_LOOKUP["SEVEN_THIRTY_ONE"]: "morning",
+            TIME_LOOKUP["EIGHT_FORTY_FOUR"]: "morning",
+            TIME_LOOKUP["NINE_FORTY_FIVE"]: "morning",
+            TIME_LOOKUP["TEN_FORTY_SIX"]: "morning",
+            TIME_LOOKUP["ELEVEN_FIFTY_SEVEN"]: "morning",
+            TIME_LOOKUP["TWELVE_EIGHTEEN"]: "noon",
+            TIME_LOOKUP["TWELVE_FIFTY_NINE"]: "noon",
+            TIME_LOOKUP["THIRTEEN_O_ONE"]: "afternoon",
+            TIME_LOOKUP["SIXTEEN_FORTY"]: "afternoon",
+            TIME_LOOKUP["SEVENTEEN_THIRTY_SEVEN"]: "afternoon",
+            TIME_LOOKUP["EIGHTEEN_ELEVEN"]: "evening",
+            TIME_LOOKUP["TWENTY_TWENTY_NINE"]: "evening",
+            TIME_LOOKUP["TWENTY_TWO_TWENTY"]: "night",
+            TIME_LOOKUP["TWENTY_THREE_FIFTY_NINE"]: "night"
         }
-        self.quarter_day_test_cases = create_test_cases(expected_quarter_day)
+        self.day_segment_test_cases = create_test_cases(expected_day_segment)
 
-    def test_quarter_day(self):
-        for name, time_obj, expected_description in self.quarter_day_test_cases:
+    def test_day_segment(self):
+        for name, time_obj, expected_description in self.day_segment_test_cases:
             with self.subTest(name=name):
-                actual = describe_quarter_day(time_obj)
+                actual = describe_day_segment(time_obj)
                 self.assertEqual(expected_description, actual)

@@ -19,7 +19,7 @@ DAY_PART_RESOLUTION = {
   "quarter_hour",
   "half_hour",
   "hour",
-  "quarter_day",
+  "day_segment",
   "day_night",
   "week_part"
 }
@@ -85,16 +85,25 @@ def describe_hour(t: datetime | time):
     return f"{HOUR_WORD[t.hour]} o'clock"
 
 
-def describe_quarter_day(t: datetime | time):
-    """Describes the time as morning, afternoon, evening, or night."""
-    if 3 <= t.hour <= 11:
+def describe_day_segment(t: datetime | time):
+    """Describes the time using more nuanced periods of the day."""
+    hour = t.hour
+    if hour == 0:
+        return "midnight"
+    if 1 <= hour <= 3:
+        return "wee hours"
+    if 4 <= hour <= 6:
+        return "early morning"
+    if 7 <= hour <= 11:
         return "morning"
-    elif 12 <= t.hour <= 16:
+    if hour == 12:
+        return "noon"
+    if 13 <= hour <= 17:
         return "afternoon"
-    elif 17 <= t.hour <= 21:
+    if 18 <= hour <= 21:
         return "evening"
-    else:  # 22-24 and 0-2
-        return "night"
+    # 22-23
+    return "night"
 
 
 def describe_day_night(t: datetime | time):
@@ -115,7 +124,7 @@ DAY_PART_DESCRIPTIONS = {
   "quarter_hour": describe_quarter_hour,
   "half_hour": describe_half_hour,
   "hour": describe_hour,
-  "quarter_day": describe_quarter_day,
+  "day_segment": describe_day_segment,
   "day_night": describe_day_night,
   "week_part": describe_week_part,
 }
